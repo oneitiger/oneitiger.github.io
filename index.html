@@ -214,7 +214,7 @@ html.calm .proj .duo .card.r,html.calm .proj .targets .card.r{transform:none}
 /* step carousel */
 
 /* pinned model-to-machine sequence */
-.seq{position:relative;height:300vh;margin-top:clamp(60px,8vw,110px)}
+.seq{position:relative;height:190vh;margin-top:clamp(60px,8vw,110px)}
 .seq .pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,4vh,44px);padding-top:clamp(56px,7vh,80px)}
 .seqhead{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-bottom:1px solid var(--rule);padding-bottom:clamp(14px,2vh,20px)}
 .seqhead .hd{margin:0}
@@ -365,8 +365,9 @@ html.calm .proj .duo .card.r,html.calm .proj .targets .card.r{transform:none}
 <style>
 /* jobs stack: each card pins just under the last, the one underneath sinks back and dims as the next slides over it */
 .jobs{position:relative;display:flow-root}
-.job{position:sticky;top:calc(100px + var(--i)*88px);margin-bottom:clamp(60px,12vh,140px)}
-.job:last-child{margin-bottom:clamp(60px,12vh,140px)}
+.jobs{--n:4;--base:clamp(60px,12vh,140px)}
+.job{position:sticky;top:calc(100px + var(--i)*88px);margin-bottom:calc(var(--base) + (var(--n) - 1 - var(--i))*88px)}
+@media (min-width:761px){.jobs .jc{height:var(--jh,auto)}}
 .jc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px clamp(28px,5vw,64px);padding-top:24px;min-height:clamp(240px,30vh,300px);box-shadow:inset 0 1px 0 rgba(241,234,218,.06),0 -10px 30px -12px rgba(0,0,0,.55);overflow:hidden}
 .jc::after{content:"";position:absolute;inset:0;background:#15130E;opacity:var(--jd,0);pointer-events:none;border-radius:inherit}
 .job time{display:flex;align-items:center;gap:9px;color:var(--gold);font-weight:600;font-size:.95rem;margin-bottom:6px}
@@ -715,23 +716,24 @@ const cio=new IntersectionObserver(es=>{for(const e of es){const el=e.target,n=+
 $$('[data-count]').forEach(el=>cio.observe(el));
 
 let lenis=null;
-/* model-to-machine step lock: while that section is pinned, each wheel gesture moves exactly one step */
-let seqLock=false,lastW=0;
-function seqWheel(d){
-  if(!d.event||d.event.type!=='wheel'||innerWidth<=860)return true;
-  const sq=document.getElementById('seq'),r=sq.getBoundingClientRect(),vh=innerHeight;
-  if(!(r.top<=2&&r.bottom>=vh-2))return true;
-  const now=performance.now(),gap=now-lastW;lastW=now;
-  if(seqLock)return false;
-  const dir=Math.sign(d.deltaY);if(!dir)return true;
-  const n=sq.querySelectorAll('#frame img').length,span=sq.offsetHeight-vh,top=r.top+scrollY;
-  const curr=Math.min(n-1,Math.floor(clamp(-r.top/span)*n)),target=curr+dir;
-  if(target<0||target>=n)return true;
-  if(gap<140)return false;
-  seqLock=true;
-  lenis.scrollTo(top+span*(target+.5)/n,{duration:.95,easing:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,lock:true,onComplete:()=>{seqLock=false;lastW=performance.now()}});
-  return false}
-if(!reduce&&window.Lenis){lenis=new Lenis({virtualScroll:d=>seqWheel(d),lerp:.085,wheelMultiplier:1,smoothWheel:true,syncTouch:false,anchors:{offset:-24},allowNestedScroll:true,autoRaf:true,respectReducedMotion:false});window.__lenis=lenis}
+if(!reduce&&window.Lenis){lenis=new Lenis({lerp:.085,wheelMultiplier:1,smoothWheel:true,syncTouch:false,anchors:{offset:-24},allowNestedScroll:true,autoRaf:true,respectReducedMotion:false});window.__lenis=lenis}
+/* direction-aware snapping: ~0.45 s after the wheel stops, if a section start or a model-to-machine step is just ahead
+   (within about a third of a screen, in the direction you were scrolling), the page eases onto it.
+   It never pulls you backwards, and it never interrupts a scroll that's still going. */
+let snapPts=[],snapDir=0,snapT=0;
+function buildSnaps(){
+  if(!lenis||innerWidth<=860){snapPts=[];return}
+  const at=el=>Math.round(el.getBoundingClientRect().top+scrollY);
+  const pts=$$('.hero,#about,#project>.scr,#work,#experience,.side,#skills,#contact').map(at);
+  const sq=$('#seq'),top=at(sq),span=sq.offsetHeight-innerHeight,n=$$('#frame img').length;
+  for(let k=0;k<n;k++)pts.push(Math.round(top+span*(k+.5)/n));
+  snapPts=pts.sort((x,y)=>x-y)}
+function doSnap(){
+  if(!lenis||!snapPts.length)return;
+  const y=lenis.targetScroll,vh=innerHeight;let best=null,bd=1e9;
+  for(const p of snapPts){const d=p-y;if(Math.abs(d)>vh*.34)continue;if(d*snapDir<-vh*.05)continue;if(Math.abs(d)<bd){bd=Math.abs(d);best=p}}
+  if(best!==null&&bd>2)lenis.scrollTo(best,{duration:.8,easing:t=>1-Math.pow(1-t,3)})}
+addEventListener('wheel',e=>{if(!lenis||e.ctrlKey)return;if(e.deltaY)snapDir=Math.sign(e.deltaY);clearTimeout(snapT);snapT=setTimeout(doSnap,300)},{passive:true});
 const goTo=(y)=>lenis?lenis.scrollTo(y,{duration:1.2}):scrollTo({top:y,behavior:reduce?'auto':'smooth'});
 /* scroll-linked pieces. Each frame reads every rect first, then writes, so the browser lays out once */
 const stage=$('#stage'),hcopy=$('#hcopy');/* stage (hero render) removed; code below tolerates its absence */
@@ -739,6 +741,10 @@ const seq=$('#seq'),frames=$$('#frame img'),labels=$$('#seqlist li'),hl=$('#seqh
 const nav=$('#nav'),navl=$('#navl'),links=$$('#navl a'),pill=$('#navl .pill'),secs=links.map(a=>$(a.getAttribute('href')));
 let seqI=0,lastY=scrollY,navC=-2,jobsH=null,navAcc=0;
 const jobEls=$$('#jobs .job'),jobCards=jobEls.map(j=>$('.jc',j));
+/* all cards share the tallest card's height, so they peel off the top as one block at the end */
+function measureJobs(){const J=$('#jobs');J.style.removeProperty('--jh');if(innerWidth<=760)return;
+  const h=Math.max(...jobCards.map(c=>c.scrollHeight));J.style.setProperty('--jh',h+'px')}
+measureJobs();
 
 function setSeq(i){seqI=i;const sc=$('#seqc');if(sc)sc.textContent='0'+(i+1);placeHl();labels.forEach((l,k)=>{if(k!==i)l.style.setProperty('--p',k<i?1:0)});frames.forEach((f,k)=>f.classList.toggle('on',k===i));labels.forEach((l,k)=>{l.classList.toggle('on',k===i);l.classList.toggle('done',k<i)})}
 /* the highlight card moves to the active row; rows are equal height so it only ever translates */
@@ -787,8 +793,8 @@ let ticking=false;
    so the page and the effects can never drift apart (that drift is what reads as jitter) */
 if(lenis)lenis.on('scroll',()=>{ticking=false;frame()});
 else addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
-addEventListener('resize',()=>{navC=-2;jobsH=null;seqM=null;measureSeq();frame()});
-document.fonts&&document.fonts.ready.then(()=>{seqM=null;measureSeq();frame()});
+addEventListener('resize',()=>{navC=-2;jobsH=null;measureJobs();buildSnaps();seqM=null;measureSeq();frame()});
+document.fonts&&document.fonts.ready.then(()=>{seqM=null;measureSeq();measureJobs();buildSnaps();frame()});
 requestAnimationFrame(()=>requestAnimationFrame(frame));
 
 
