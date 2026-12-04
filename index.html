@@ -188,7 +188,7 @@ html.lenis,html.lenis body{height:auto}
 <style>
 /* one continuous background: no bands between sections */
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap)}
-.duo .card h3{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.1;letter-spacing:-.025em;margin:16px 0 8px}
+.duo .card h3{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.1;letter-spacing:-.025em;margin:16px 0 8px;text-wrap:balance;min-height:2.2em}
 .duo .card p{color:var(--muted)}
 .k{display:block;color:var(--gold);font-weight:600;font-size:.92rem}
 .proj .targets b{display:inline-block;transition:transform .6s var(--ease) calc(var(--d,0s) + .35s)}
@@ -237,7 +237,7 @@ html.calm .proj .duo .card.r,html.calm .proj .targets .card.r{transform:none}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 .sweep{position:absolute;inset:0;z-index:3;pointer-events:none;transform:translateX(-101%)}
 .sweep::after{content:"";position:absolute;top:0;bottom:0;right:0;width:2px;background:var(--amber);box-shadow:0 0 22px 4px rgba(233,196,106,.5)}
-.sweep.go{animation:sweep .95s var(--ease-move) both}
+.sweep.go{animation:sweep .95s var(--ease-move) both}.sweep:not(.go){visibility:hidden}
 @keyframes sweep{0%{transform:translateX(-101%);opacity:1}88%{opacity:1}100%{transform:translateX(0);opacity:0}}
 html.calm .vp img.on.wipe{animation:fadein .3s ease both}html.calm .sweep{display:none}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
