@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Luca Tyson · Apprentice Engineer</title>
+<title>Luca Tyson · Mechanical Engineering Apprentice</title>
 <meta name="description" content="Luca Tyson, apprentice engineer in Colchester. Stainless and mild steel fabrication, TIG and MIG welding, Fusion 360 design, CNC machining and an HNC in Mechanical Engineering.">
 <meta property="og:title" content="Luca Tyson · Apprentice Engineer">
 <meta property="og:description" content="Fabricator turned mechanical engineer. Four years of TIG and MIG fabrication, now designing and machining tooling.">
@@ -106,6 +106,7 @@ html.lenis,html.lenis body{height:auto}
   <ul id="navl">
     <li class="pill" aria-hidden="true"></li>
     <li><a href="#project">Project</a></li>
+    <li><a href="#systems">Systems</a></li>
     <li><a href="#work">Work</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#skills">Skills</a></li>
@@ -144,9 +145,9 @@ html.lenis,html.lenis body{height:auto}
 </style>
 <section class="hero" aria-label="Introduction">
   <div class="wrap copy" id="hcopy">
-    <p class="who r" style="--d:.05s">Luca Tyson</p>
-    <h1><span class="mask"><span style="--d:.12s">Fabricator turned</span></span><span class="mask"><span style="--d:.2s">mechanical <span class="acc">engineer.</span></span></span></h1>
-    <p class="lead r" style="--d:.4s">Four years of TIG and MIG fabrication. Now designing and machining tooling as an apprentice engineer.</p>
+    <p class="who r" style="--d:.05s">Luca Tyson · Mechanical engineering apprentice</p>
+    <h1><span class="mask"><span style="--d:.12s">I fix how things</span></span><span class="mask"><span style="--d:.2s">get <span class="acc">made.</span></span></span></h1>
+    <p class="lead r" style="--d:.4s">Four years of TIG and MIG fabrication. Now designing jigs, programming PLCs and building the software that runs the shop floor.</p>
     <a class="cue r" style="--d:.9s" href="#about" aria-label="Scroll down">Scroll<i></i></a>
     <div class="offer r" style="--d:.48s"><span>Apprentice Engineer at Tecniq · HNC due 2027</span><a class="btn gold" href="#project">See the work</a></div>
   </div>
@@ -162,10 +163,10 @@ html.lenis,html.lenis body{height:auto}
 </style>
 <section class="statement scr" id="about" aria-label="About">
   <div class="wrap">
-    <p id="say">I came up through the workshop, welding what other people designed. Now I design the parts, the jigs and the tooling, then machine them and weld them myself. That's the engineer I'm becoming.</p>
+    <p id="say">I came up through the workshop, welding what other people designed. Now I design the parts, the jigs and the tooling, then machine them and weld them myself. And when a process is slow, I build the system that fixes it.</p>
     <div class="stats deal">
-      <div class="card stat tl r"><b><span data-count="4">4</span> yrs</b><span>TIG and MIG fabrication in stainless and mild steel</span></div>
-      <div class="card stat tl r" style="--d:.09s"><b><span data-count="3">3</span></b><span>welding processes: TIG, MIG and MMA</span></div>
+      <div class="card stat tl r"><b><span data-count="4">4</span> yrs</b><span>TIG, MIG and MMA fabrication in stainless and mild steel</span></div>
+      <div class="card stat tl r" style="--d:.09s"><b>PLC</b><span>Mitsubishi FX3S programmed in ladder logic, GX Works2</span></div>
       <div class="card stat tl r" style="--d:.18s"><b>0S<i>→</i>3S</b><span>workshop taken through a 5S rollout at Tecniq</span></div>
       <div class="card stat tl r" style="--d:.27s"><b>L4</b><span>HNC in Mechanical Engineering, due 2027</span></div>
     </div>
@@ -325,6 +326,204 @@ html.calm .vp img.on.wipe{animation:fadein .3s ease both}html.calm .sweep{displa
 </section>
 
 <style>
+.side .duo{align-items:stretch}
+.side .trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.side .trio .pc{min-height:380px}
+@media (max-width:1000px){.side .trio{grid-template-columns:1fr}}
+.pc .foot+.bar,.pc .bar:only-child{display:none}
+.pc{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;min-height:340px;background:var(--card);border-radius:var(--r);padding:clamp(28px,4vw,48px);cursor:pointer;overflow:hidden;isolation:isolate;text-align:left;font:inherit;color:var(--text);transition:background-color .3s ease}
+.pc.r{opacity:0;transform:translateY(36px);transition:opacity .8s var(--ease),transform .9s var(--ease),background-color .3s ease;transition-delay:var(--d,0s),var(--d,0s),0s}
+.pc.r.in{opacity:1;transform:none}
+.pc.r.in:active{transform:scale(.985);transition-duration:.12s;transition-delay:0s}
+.pc:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.pc::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s ease;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(233,196,106,.09),transparent 60%)}
+.pc .tag{align-self:flex-start;font-size:.82rem;font-weight:600;color:var(--amber);background:rgba(233,196,106,.1);border-radius:999px;padding:5px 12px;margin-bottom:auto}
+.pc h3{font-size:clamp(1.7rem,2.8vw,2.3rem);letter-spacing:-.03em;margin:40px 0 12px;line-height:1.1}
+.pc p{color:var(--muted)}
+.pc .bar{position:relative;display:block;height:4px;border-radius:4px;background:var(--rule);margin-top:24px;overflow:hidden}
+.pc .bar i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s var(--ease) .4s}
+.pc.in .bar i{transform:scaleX(var(--pg))}
+.pc .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-size:.9rem;color:var(--muted)}
+.pc .foot b{font-weight:600;color:var(--text)}
+.pc .open{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--text);white-space:nowrap}
+.pc .open svg{width:16px;height:16px;transition:transform .3s var(--ease-ui)}
+@media (hover:hover) and (pointer:fine){.pc:hover{background:var(--card2)}.pc:hover::before{opacity:1}.pc:hover .open svg{transform:translateX(4px)}}
+
+/* project rundown dialog: rises and settles in, backdrop blurs, contents cascade */
+dialog.pd{position:fixed;inset:0;margin:auto;width:min(920px,calc(100% - 24px));max-height:calc(100dvh - 32px);border:0;border-radius:28px;background:#2A2620;color:var(--text);padding:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--slate) transparent;
+  opacity:0;transform:translateY(28px) scale(.97);transition:opacity .35s var(--ease),transform .55s var(--ease),overlay .55s allow-discrete,display .55s allow-discrete}
+dialog.pd[open]{opacity:1;transform:none}
+@starting-style{dialog.pd[open]{opacity:0;transform:translateY(28px) scale(.97)}}
+dialog.pd::backdrop{background:rgba(12,11,8,0);transition:background-color .35s ease,overlay .35s allow-discrete,display .35s allow-discrete}
+dialog.pd[open]::backdrop{background:rgba(12,11,8,.72)}
+@starting-style{dialog.pd[open]::backdrop{background:rgba(12,11,8,0)}}
+.pd .ph{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:14px 14px 0;pointer-events:none}
+.pd .x{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:0;background:rgba(241,234,218,.08);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:background-color .16s ease,transform .14s var(--ease-ui);backdrop-filter:blur(10px)}
+.pd .x:hover{background:rgba(241,234,218,.14)}
+.pd .x:active{transform:scale(.94)}
+.pd .x svg{width:18px;height:18px}
+.pd .in-pd{padding:0 clamp(24px,5vw,64px) clamp(36px,5vw,64px);margin-top:-30px}
+.pd .tag{display:inline-block;font-size:.82rem;font-weight:600;color:var(--amber);background:rgba(233,196,106,.1);border-radius:999px;padding:5px 12px}
+.pd h2{font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.04em;line-height:1;margin:18px 0 14px}
+.pd .one{font-size:clamp(1.05rem,1.5vw,1.2rem);color:var(--muted);max-width:60ch}
+.pd .meter{margin-top:28px;display:flex;align-items:center;gap:16px;font-size:.92rem;color:var(--muted)}
+.pd .meter .bar{flex:1;position:relative;height:6px;border-radius:6px;background:var(--rule);overflow:hidden}
+.pd .meter .bar i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;will-change:transform;backface-visibility:hidden;transition:transform 1.3s cubic-bezier(.22,1,.36,1) .7s}
+.pd.go .meter .bar i{transform:scaleX(var(--pg))}
+.pd .meter b{color:var(--text);font-weight:600;min-width:3.2ch;text-align:right}
+.pd .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:32px}
+.pd .facts div{background:rgba(241,234,218,.04);border-radius:18px;padding:18px}
+.pd .facts b{display:block;font-size:clamp(1.4rem,2.6vw,2rem);letter-spacing:-.03em;line-height:1.1}
+.pd .facts span{display:block;font-size:.85rem;color:var(--muted);margin-top:4px}
+.pd h3{font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin:44px 0 14px}
+.pd p{color:var(--muted);max-width:66ch}
+.pd p+p{margin-top:12px}
+.pd ul.ticks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
+.pd ul.ticks li{position:relative;padding-left:28px;color:var(--muted)}
+.pd ul.ticks li b{color:var(--text);font-weight:600}
+.pd ul.ticks li::before{content:"";position:absolute;left:1px;top:.38em;width:12px;height:6px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.pd .road{list-style:none;display:grid;gap:10px}
+.pd .road li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;background:rgba(241,234,218,.04)}
+.pd .road .n{font-weight:600;color:var(--dim)}
+.pd .road strong{font-weight:600}
+.pd .road small{display:block;color:var(--muted);font-size:.88rem}
+.pd .road em{font-style:normal;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(241,234,218,.07);color:var(--muted);white-space:nowrap}
+.pd .road li.done .n,.pd .road li.now .n{color:var(--gold)}
+.pd .road li.done em{background:rgba(123,196,127,.14);color:#9BD69E}
+.pd .road li.now{background:rgba(233,196,106,.08);box-shadow:inset 0 0 0 1px rgba(233,196,106,.25)}
+.pd .road li.now em{background:var(--gold);color:#1E1B14}
+.pd .note{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);font-size:.9rem;color:var(--muted)}
+.pd .st{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .7s var(--ease);transition-delay:calc(.1s + var(--k,0)*.05s)}
+.pd.go .st{opacity:1;transform:none}
+html.calm .pd .st{transform:none}
+@media (max-width:700px){.pd .facts{grid-template-columns:1fr 1fr}.pd ul.ticks{grid-template-columns:1fr}.pd .road li{grid-template-columns:auto 1fr}.pd .road em{grid-column:2;justify-self:start}}
+</style>
+<section class="side scr" id="systems">
+  <div class="wrap">
+    <div class="head-row"><h2 class="h2"><span class="mask"><span>Automation and systems.</span></span></h2><p class="lead r">Where the workshop meets technology. Open any of them for the full rundown.</p></div>
+    <div class="duo trio">
+      <button class="pc r" data-p="ff" style="--pg:.7" aria-haspopup="dialog"><span class="tag">Working prototype</span><h3>Factory Flow</h3><p>A shop-floor job tracking system for a fabrication shop. Operators scan their card at a touchscreen kiosk to clock on and off jobs, with zero typing.</p><span class="bar" aria-hidden="true"><i></i></span><span class="foot"><span><b>70%</b> · production readiness</span><span class="open">Full rundown<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
+      <button class="pc r" data-p="ag" style="--pg:.1;--d:.1s" aria-haspopup="dialog"><span class="tag">In progress</span><h3>Project Argus</h3><p>An offline, modular handheld computer built around an NVIDIA Jetson Orin Nano. Live YOLOv8 object detection at around 30 FPS, with plug-in modules to come.</p><span class="bar" aria-hidden="true"><i></i></span><span class="foot"><span><b>10%</b> · phase 1, power and cooling</span><span class="open">Full rundown<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
+          <button class="pc r" data-p="pl" style="--d:.2s" aria-haspopup="dialog"><span class="tag">HNC coursework</span><h3>Conveyor control</h3><p>Programming, testing and debugging a Bytronic conveyor and sorting rig on a Mitsubishi FX3S PLC, in ladder logic.</p><span class="foot"><span><b>FX3S</b> · GX Works2</span><span class="open">Full rundown<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
+    </div>
+  </div>
+</section>
+
+<dialog class="pd" id="pd-ff" aria-labelledby="pd-ff-t">
+  <div class="ph"><button class="x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="in-pd" style="--pg:.7">
+    <span class="tag st">Working prototype · not deployed yet</span>
+    <h2 class="st" style="--k:1" id="pd-ff-t">Factory Flow</h2>
+    <p class="one st" style="--k:2">A shop-floor job tracking system I'm building to replace the ageing software a fabrication shop runs on, with the long-term aim of offering it to other shops.</p>
+    <div class="meter st" style="--k:3"><span>Build progress</span><span class="bar"><i></i></span><b>70%</b></div>
+    <div class="facts st" style="--k:4">
+      <div><b>89</b><span>permission-gated screens</span></div>
+      <div><b>29</b><span>permissions across 3 roles</span></div>
+      <div><b>4 of 5</b><span>build phases complete</span></div>
+      <div><b>0</b><span>typing needed at the kiosk</span></div>
+    </div>
+    <h3 class="st" style="--k:5">The problem</h3>
+    <p class="st" style="--k:5">The shop tracked work on old software that operators found awkward. Older workers struggled with passwords, and nobody could see which operations were slowing jobs down. I wanted the shop floor to run from a card scan, with the office getting live numbers out the other end.</p>
+    <h3 class="st" style="--k:6">What it does</h3>
+    <ul class="ticks st" style="--k:6">
+      <li><b>Card-scan kiosk.</b> Operators clock on and off jobs at a touchscreen with a barcode scanner, using the cards they already carry.</li>
+      <li><b>Route-driven sign-off.</b> Only the next operation on a part's route can be signed off, and the job completes itself on the last one.</li>
+      <li><b>Work orders.</b> Priority set by drag-to-reorder, the way the floor actually thinks about it.</li>
+      <li><b>Stock control.</b> Raw stock comes off automatically as jobs start, and goes back if a job is paused or scrapped.</li>
+      <li><b>Powder-coat transfers.</b> Parts tracked out to the powder coater and back in, with QC on each item.</li>
+      <li><b>Delivery notes.</b> Generated by filling the shop's own Excel templates, so the paperwork looks the same as before.</li>
+      <li><b>Timing per operation.</b> Shows exactly where the hours go, not just how long a whole job took.</li>
+      <li><b>Roles and permissions.</b> Operator, supervisor and admin, editable in the app with no code changes.</li>
+    </ul>
+    <h3 class="st" style="--k:7">How it's built</h3>
+    <p class="st" style="--k:7">Python and Django, with server-rendered templates styled in Tailwind. Every stock movement goes through one shared services layer inside database transactions, so the kiosk and the office screens can never disagree about the numbers. The kiosk and the desktop have separate sign-in systems: the kiosk stays friction-free, and the management screens sit behind a PIN.</p>
+    <p class="st" style="--k:7">I plan the work, make the design calls and review every change. The code is written with AI assistance (Claude Code) on branches that I review and merge.</p>
+    <div class="chips st" style="--k:8;margin-top:18px"><span>Python</span><span>Django</span><span>SQLite</span><span>Tailwind</span><span>SortableJS</span><span>openpyxl</span><span>Git</span></div>
+    <h3 class="st" style="--k:9">Where it's at</h3>
+    <ol class="road st" style="--k:9">
+      <li class="done"><span class="n">01</span><span><strong>Core MRP</strong><small>Projects, assemblies, parts and work orders</small></span><em>Done</em></li>
+      <li class="done"><span class="n">02</span><span><strong>Shop floor</strong><small>Kiosk, card scan, work in progress and stock</small></span><em>Done</em></li>
+      <li class="done"><span class="n">03</span><span><strong>Outbound</strong><small>Delivery notes and powder-coat transfers</small></span><em>Done</em></li>
+      <li class="done"><span class="n">04</span><span><strong>Reporting</strong><small>Operation timing and output</small></span><em>Done</em></li>
+      <li class="now"><span class="n">05</span><span><strong>Production readiness</strong><small>Security hardening, hands-on kiosk testing, data migration</small></span><em>Now</em></li>
+    </ol>
+    <p class="note st" style="--k:10">The code is private while it's being prepared for live use.</p>
+  </div>
+</dialog>
+
+<dialog class="pd" id="pd-ag" aria-labelledby="pd-ag-t">
+  <div class="ph"><button class="x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="in-pd" style="--pg:.1">
+    <span class="tag st">In progress · phase 1</span>
+    <h2 class="st" style="--k:1" id="pd-ag-t">Project Argus</h2>
+    <p class="one st" style="--k:2">An offline, modular handheld computer, or cyberdeck, built around an NVIDIA Jetson Orin Nano. The deck is a platform: capabilities bolt on as swappable modules through one docking standard.</p>
+    <div class="meter st" style="--k:3"><span>Build progress</span><span class="bar"><i></i></span><b>10%</b></div>
+    <div class="facts st" style="--k:4">
+      <div><b>67</b><span>TOPS of AI compute</span></div>
+      <div><b>~30</b><span>FPS live object detection</span></div>
+      <div><b>~100</b><span>Wh battery pack, designed</span></div>
+      <div><b>~3 h</b><span>target runtime at full load</span></div>
+    </div>
+    <h3 class="st" style="--k:5">The idea</h3>
+    <p class="st" style="--k:5">It started as a pan-and-tilt camera tracker. I restructured it into a deck, because one machine that "does everything" never ships, but a solid core with modules always leaves you with something finished. Each module has its own definition of done.</p>
+    <h3 class="st" style="--k:6">Working now</h3>
+    <ul class="ticks st" style="--k:6">
+      <li><b>Compute core up.</b> JetPack 6.2.3 flashed straight to an NVMe SSD, CUDA 12.6, running in its max-performance power mode.</li>
+      <li><b>Live detection.</b> YOLOv8 in a custom Docker image at about 25 ms a frame, around 30 FPS from a live camera.</li>
+      <li><b>Flashing setup.</b> A dual-boot Ubuntu laptop as the flashing host, after working through the gotchas the hard way.</li>
+      <li><b>Power stage specced.</b> Every part of the battery and charging system chosen and checked against the Jetson's real power draw.</li>
+    </ul>
+    <h3 class="st" style="--k:7">Power stage design</h3>
+    <p class="st" style="--k:7">The Jetson wants 19 V, but a 4-cell lithium-ion pack sits between 12 and 16.8 V, so the pack feeds a buck-boost converter set to 19 V. The pack is 4S2P, eight genuine Molicel M35A cells, for about 100 Wh and roughly three hours at full load. Charging is over USB-C Power Delivery through a bidirectional board, so the deck can also charge a phone. It's fused on the pack side, where the current is highest, and a current sensor will log the real draw.</p>
+    <h3 class="st" style="--k:8">Modules and the docking standard</h3>
+    <p class="st" style="--k:8">Modules will dock on pogo pins with magnets so they self-align, using one fixed pinout for power, I2C, SPI and UART. Each carries a small memory chip so the deck knows what's plugged in. Nothing external touches the Jetson directly: it all goes through a cheap 3.3 V interface board, so a wiring mistake costs a £3 part, not the computer.</p>
+    <div class="chips st" style="--k:9;margin-top:18px"><span>Jetson Orin Nano</span><span>Python</span><span>YOLOv8</span><span>Docker</span><span>CUDA</span><span>Li-ion pack design</span><span>Bambu Lab A1</span></div>
+    <h3 class="st" style="--k:10">Roadmap</h3>
+    <ol class="road st" style="--k:10">
+      <li class="done"><span class="n">00</span><span><strong>Compute core</strong><small>Jetson flashed, CUDA, live YOLOv8</small></span><em>Done</em></li>
+      <li class="now"><span class="n">01</span><span><strong>Power and cooling</strong><small>Battery test rig: sustained full load, no brownout, no throttling</small></span><em>Now</em></li>
+      <li><span class="n">02</span><span><strong>Interface board</strong><small>Protective 3.3 V layer and extra buttons</small></span><em>Next</em></li>
+      <li><span class="n">03</span><span><strong>Docking standard</strong><small>Pogo and magnet connector, first plug-in module</small></span><em>Planned</em></li>
+      <li><span class="n">04</span><span><strong>Enclosure</strong><small>10.1" touchscreen, keyboard and hard case with 3D-printed internals</small></span><em>Planned</em></li>
+      <li><span class="n">05</span><span><strong>Modules</strong><small>Thermal camera, GPS, LoRa mesh radio, environment sensors, camera tracker</small></span><em>Planned</em></li>
+    </ol>
+  </div>
+</dialog>
+
+<dialog class="pd" id="pd-pl" aria-labelledby="pd-pl-t">
+  <div class="ph"><button class="x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="in-pd">
+    <span class="tag st">HNC coursework · Unit 4015, automation, robotics and PLCs</span>
+    <h2 class="st" style="--k:1" id="pd-pl-t">Conveyor control</h2>
+    <p class="one st" style="--k:2">Programming, testing and debugging the college's Bytronic conveyor and sorting rig on a Mitsubishi FX3S PLC. The rig checks each part, sorts it, rejects the ones that fail and keeps track of how full the output chute is.</p>
+    <div class="facts st" style="--k:4">
+      <div><b>FX3S</b><span>Mitsubishi PLC</span></div>
+      <div><b>63</b><span>ladder instructions</span></div>
+      <div><b>6</b><span>timers tuned for the rig</span></div>
+      <div><b>100%</b><span>rungs and devices commented</span></div>
+    </div>
+    <h3 class="st" style="--k:5">What the program does</h3>
+    <ul class="ticks st" style="--k:5">
+      <li><b>Material check.</b> An inductive sensor picks out metal parts, and the PLC remembers the result while the part travels down the line.</li>
+      <li><b>Sorting.</b> A pneumatic pusher fires on a timed stroke, with its home sensor debounced so a bounce can't double-trigger it.</li>
+      <li><b>Rejects.</b> Parts that fail the check are knocked off the line by a short, timed solenoid pulse.</li>
+      <li><b>Chute tracking.</b> A count of the parts in the output chute, so the rig knows when it's empty, has room or is full.</li>
+      <li><b>Door control.</b> A timed sequence for the rig's door, with a wait before it opens.</li>
+      <li><b>Readable code.</b> Every rung explained and every input, output, timer and memory bit labelled, so someone else can fault-find it.</li>
+    </ul>
+    <h3 class="st" style="--k:6">How I worked</h3>
+    <p class="st" style="--k:6">I build and test the logic in a simulator of the rig first, then export it to GX Works2 for the real controller. That way faults get found on screen, not on the rig.</p>
+    <div class="chips st" style="--k:7;margin-top:18px"><span>Mitsubishi FX3S</span><span>GX Works2</span><span>Ladder logic</span><span>Inductive sensors</span><span>Pneumatics</span><span>Timers and counters</span></div>
+    <h3 class="st" style="--k:8">Also in the unit</h3>
+    <ul class="ticks st" style="--k:8">
+      <li><b>Robotics.</b> A PICAXE robot program, with evidence and scope for improvement.</li>
+      <li><b>Safety.</b> A robotic cell safety investigation, a safe working plan and a risk assessment.</li>
+    </ul>
+    <p class="note st" style="--k:9">The Bytronic rig belongs to the college. Portfolio due January 2027.</p>
+  </div>
+</dialog>
+
+<style>
 .els{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 .el{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;min-height:clamp(380px,46vw,500px);text-align:left;border:0;border-radius:var(--r);background:var(--card);color:var(--text);font:inherit;padding:clamp(28px,3.4vw,44px);cursor:pointer;overflow:hidden;isolation:isolate;transition:background-color .3s ease,transform .16s var(--ease-ui)}
 .el.r{transition:opacity .8s var(--ease),transform .9s var(--ease),background-color .3s ease}
@@ -417,7 +616,7 @@ html.calm .job li{transform:none}
     <div class="head-row"><h2 class="h2"><span class="mask"><span>Where I've worked.</span></span></h2><p class="lead r">From fabrication shops to engineering.</p></div>
     <div class="jobs" id="jobs">
       <article class="job" style="--i:0">
-        <div class="card jc"><div><time><i class="live" aria-hidden="true"></i>Sep 2024 – present</time><h3>Apprentice Engineer</h3><p class="at">Tecniq, Witham · Tier-one supplier of luxury automotive interiors</p></div><ul><li style="--k:0">Fabrication and engineering on luxury car interior kit parts, including TIG and MIG welding of stainless components.</li><li style="--k:1">Took the workshop from 0S to 3S as part of a 5S rollout.</li><li style="--k:2">Solved press-tooling problems and optimised processes to increase output.</li><li style="--k:3">Designed and made welding and countersink jigs, including a high-tolerance TIG welding jig.</li><li style="--k:4">Destructive and non-destructive testing of components.</li></ul></div>
+        <div class="card jc"><div><time><i class="live" aria-hidden="true"></i>Sep 2024 – present</time><h3>Apprentice Engineer</h3><p class="at">Tecniq, Witham · Tier-one supplier of luxury automotive interiors</p></div><ul><li style="--k:0">Fabrication and engineering on luxury car interior kit parts, including TIG and MIG welding of stainless components.</li><li style="--k:1">Took the workshop from 0S to 3S as part of a 5S rollout.</li><li style="--k:2">Solved press-tooling problems and optimised processes to increase output.</li><li style="--k:3">Use CAD to inspect parts and to prototype press tools.</li><li style="--k:4">Designed and made welding and countersink jigs, including a high-tolerance TIG welding jig.</li><li style="--k:5">Destructive and non-destructive testing of components.</li></ul></div>
       </article>
       <article class="job" style="--i:1">
         <div class="card jc"><div><time>Oct 2023 – Sep 2024</time><h3>Welder / Fabricator</h3><p class="at">The London Blacksmith, Colchester · also part-time May 2021 – 2022</p></div><ul><li style="--k:0">Bespoke mild steel work: entrance gates, balustrades, multi-storey railings, window grilles and skylight covers, MIG and TIG welded.</li><li style="--k:1">Worked from CAD drawings to plan, cut, weld and finish; measured up and installed on site across London.</li></ul></div>
@@ -432,165 +631,7 @@ html.calm .job li{transform:none}
   </div>
 </section>
 
-<style>
-.side .duo{align-items:stretch}
-.pc{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;min-height:340px;background:var(--card);border-radius:var(--r);padding:clamp(28px,4vw,48px);cursor:pointer;overflow:hidden;isolation:isolate;text-align:left;font:inherit;color:var(--text);transition:background-color .3s ease}
-.pc.r{opacity:0;transform:translateY(36px);transition:opacity .8s var(--ease),transform .9s var(--ease),background-color .3s ease;transition-delay:var(--d,0s),var(--d,0s),0s}
-.pc.r.in{opacity:1;transform:none}
-.pc.r.in:active{transform:scale(.985);transition-duration:.12s;transition-delay:0s}
-.pc:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
-.pc::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s ease;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(233,196,106,.09),transparent 60%)}
-.pc .tag{align-self:flex-start;font-size:.82rem;font-weight:600;color:var(--amber);background:rgba(233,196,106,.1);border-radius:999px;padding:5px 12px;margin-bottom:auto}
-.pc h3{font-size:clamp(1.7rem,2.8vw,2.3rem);letter-spacing:-.03em;margin:40px 0 12px;line-height:1.1}
-.pc p{color:var(--muted)}
-.pc .bar{position:relative;display:block;height:4px;border-radius:4px;background:var(--rule);margin-top:24px;overflow:hidden}
-.pc .bar i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s var(--ease) .4s}
-.pc.in .bar i{transform:scaleX(var(--pg))}
-.pc .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-size:.9rem;color:var(--muted)}
-.pc .foot b{font-weight:600;color:var(--text)}
-.pc .open{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--text);white-space:nowrap}
-.pc .open svg{width:16px;height:16px;transition:transform .3s var(--ease-ui)}
-@media (hover:hover) and (pointer:fine){.pc:hover{background:var(--card2)}.pc:hover::before{opacity:1}.pc:hover .open svg{transform:translateX(4px)}}
 
-/* project rundown dialog: rises and settles in, backdrop blurs, contents cascade */
-dialog.pd{position:fixed;inset:0;margin:auto;width:min(920px,calc(100% - 24px));max-height:calc(100dvh - 32px);border:0;border-radius:28px;background:#2A2620;color:var(--text);padding:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--slate) transparent;
-  opacity:0;transform:translateY(28px) scale(.97);transition:opacity .35s var(--ease),transform .55s var(--ease),overlay .55s allow-discrete,display .55s allow-discrete}
-dialog.pd[open]{opacity:1;transform:none}
-@starting-style{dialog.pd[open]{opacity:0;transform:translateY(28px) scale(.97)}}
-dialog.pd::backdrop{background:rgba(12,11,8,0);transition:background-color .35s ease,overlay .35s allow-discrete,display .35s allow-discrete}
-dialog.pd[open]::backdrop{background:rgba(12,11,8,.72)}
-@starting-style{dialog.pd[open]::backdrop{background:rgba(12,11,8,0)}}
-.pd .ph{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:14px 14px 0;pointer-events:none}
-.pd .x{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:0;background:rgba(241,234,218,.08);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:background-color .16s ease,transform .14s var(--ease-ui);backdrop-filter:blur(10px)}
-.pd .x:hover{background:rgba(241,234,218,.14)}
-.pd .x:active{transform:scale(.94)}
-.pd .x svg{width:18px;height:18px}
-.pd .in-pd{padding:0 clamp(24px,5vw,64px) clamp(36px,5vw,64px);margin-top:-30px}
-.pd .tag{display:inline-block;font-size:.82rem;font-weight:600;color:var(--amber);background:rgba(233,196,106,.1);border-radius:999px;padding:5px 12px}
-.pd h2{font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.04em;line-height:1;margin:18px 0 14px}
-.pd .one{font-size:clamp(1.05rem,1.5vw,1.2rem);color:var(--muted);max-width:60ch}
-.pd .meter{margin-top:28px;display:flex;align-items:center;gap:16px;font-size:.92rem;color:var(--muted)}
-.pd .meter .bar{flex:1;position:relative;height:6px;border-radius:6px;background:var(--rule);overflow:hidden}
-.pd .meter .bar i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;will-change:transform;backface-visibility:hidden;transition:transform 1.3s cubic-bezier(.22,1,.36,1) .7s}
-.pd.go .meter .bar i{transform:scaleX(var(--pg))}
-.pd .meter b{color:var(--text);font-weight:600;min-width:3.2ch;text-align:right}
-.pd .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:32px}
-.pd .facts div{background:rgba(241,234,218,.04);border-radius:18px;padding:18px}
-.pd .facts b{display:block;font-size:clamp(1.4rem,2.6vw,2rem);letter-spacing:-.03em;line-height:1.1}
-.pd .facts span{display:block;font-size:.85rem;color:var(--muted);margin-top:4px}
-.pd h3{font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin:44px 0 14px}
-.pd p{color:var(--muted);max-width:66ch}
-.pd p+p{margin-top:12px}
-.pd ul.ticks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 28px}
-.pd ul.ticks li{position:relative;padding-left:28px;color:var(--muted)}
-.pd ul.ticks li b{color:var(--text);font-weight:600}
-.pd ul.ticks li::before{content:"";position:absolute;left:1px;top:.38em;width:12px;height:6px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
-.pd .road{list-style:none;display:grid;gap:10px}
-.pd .road li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;background:rgba(241,234,218,.04)}
-.pd .road .n{font-weight:600;color:var(--dim)}
-.pd .road strong{font-weight:600}
-.pd .road small{display:block;color:var(--muted);font-size:.88rem}
-.pd .road em{font-style:normal;font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(241,234,218,.07);color:var(--muted);white-space:nowrap}
-.pd .road li.done .n,.pd .road li.now .n{color:var(--gold)}
-.pd .road li.done em{background:rgba(123,196,127,.14);color:#9BD69E}
-.pd .road li.now{background:rgba(233,196,106,.08);box-shadow:inset 0 0 0 1px rgba(233,196,106,.25)}
-.pd .road li.now em{background:var(--gold);color:#1E1B14}
-.pd .note{margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);font-size:.9rem;color:var(--muted)}
-.pd .st{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .7s var(--ease);transition-delay:calc(.1s + var(--k,0)*.05s)}
-.pd.go .st{opacity:1;transform:none}
-html.calm .pd .st{transform:none}
-@media (max-width:700px){.pd .facts{grid-template-columns:1fr 1fr}.pd ul.ticks{grid-template-columns:1fr}.pd .road li{grid-template-columns:auto 1fr}.pd .road em{grid-column:2;justify-self:start}}
-</style>
-<section class="side scr">
-  <div class="wrap">
-    <div class="head-row"><h2 class="h2"><span class="mask"><span>Built on the side.</span></span></h2><p class="lead r">Things I build outside the day job. Open one for the full rundown.</p></div>
-    <div class="duo">
-      <button class="pc r" data-p="ff" style="--pg:.7" aria-haspopup="dialog"><span class="tag">Working prototype</span><h3>Factory Flow</h3><p>A shop-floor job tracking system for a fabrication shop. Operators scan their card at a touchscreen kiosk to clock on and off jobs, with zero typing.</p><span class="bar" aria-hidden="true"><i></i></span><span class="foot"><span><b>70%</b> · production readiness</span><span class="open">Full rundown<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
-      <button class="pc r" data-p="ag" style="--pg:.1;--d:.1s" aria-haspopup="dialog"><span class="tag">In progress</span><h3>Project Argus</h3><p>An offline, modular handheld computer built around an NVIDIA Jetson Orin Nano. Live YOLOv8 object detection at around 30 FPS, with plug-in modules to come.</p><span class="bar" aria-hidden="true"><i></i></span><span class="foot"><span><b>10%</b> · phase 1, power and cooling</span><span class="open">Full rundown<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
-    </div>
-  </div>
-</section>
-
-<dialog class="pd" id="pd-ff" aria-labelledby="pd-ff-t">
-  <div class="ph"><button class="x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="in-pd" style="--pg:.7">
-    <span class="tag st">Working prototype · not deployed yet</span>
-    <h2 class="st" style="--k:1" id="pd-ff-t">Factory Flow</h2>
-    <p class="one st" style="--k:2">A shop-floor job tracking system I'm building to replace the ageing software a fabrication shop runs on, with the long-term aim of offering it to other shops.</p>
-    <div class="meter st" style="--k:3"><span>Build progress</span><span class="bar"><i></i></span><b>70%</b></div>
-    <div class="facts st" style="--k:4">
-      <div><b>89</b><span>permission-gated screens</span></div>
-      <div><b>29</b><span>permissions across 3 roles</span></div>
-      <div><b>4 of 5</b><span>build phases complete</span></div>
-      <div><b>0</b><span>typing needed at the kiosk</span></div>
-    </div>
-    <h3 class="st" style="--k:5">The problem</h3>
-    <p class="st" style="--k:5">The shop tracked work on old software that operators found awkward. Older workers struggled with passwords, and nobody could see which operations were slowing jobs down. I wanted the shop floor to run from a card scan, with the office getting live numbers out the other end.</p>
-    <h3 class="st" style="--k:6">What it does</h3>
-    <ul class="ticks st" style="--k:6">
-      <li><b>Card-scan kiosk.</b> Operators clock on and off jobs at a touchscreen with a barcode scanner, using the cards they already carry.</li>
-      <li><b>Route-driven sign-off.</b> Only the next operation on a part's route can be signed off, and the job completes itself on the last one.</li>
-      <li><b>Work orders.</b> Priority set by drag-to-reorder, the way the floor actually thinks about it.</li>
-      <li><b>Stock control.</b> Raw stock comes off automatically as jobs start, and goes back if a job is paused or scrapped.</li>
-      <li><b>Powder-coat transfers.</b> Parts tracked out to the powder coater and back in, with QC on each item.</li>
-      <li><b>Delivery notes.</b> Generated by filling the shop's own Excel templates, so the paperwork looks the same as before.</li>
-      <li><b>Timing per operation.</b> Shows exactly where the hours go, not just how long a whole job took.</li>
-      <li><b>Roles and permissions.</b> Operator, supervisor and admin, editable in the app with no code changes.</li>
-    </ul>
-    <h3 class="st" style="--k:7">How it's built</h3>
-    <p class="st" style="--k:7">Python and Django, with server-rendered templates styled in Tailwind. Every stock movement goes through one shared services layer inside database transactions, so the kiosk and the office screens can never disagree about the numbers. The kiosk and the desktop have separate sign-in systems: the kiosk stays friction-free, and the management screens sit behind a PIN.</p>
-    <p class="st" style="--k:7">I plan the work, make the design calls and review every change. The code is written with AI assistance (Claude Code) on branches that I review and merge.</p>
-    <div class="chips st" style="--k:8;margin-top:18px"><span>Python</span><span>Django</span><span>SQLite</span><span>Tailwind</span><span>SortableJS</span><span>openpyxl</span><span>Git</span></div>
-    <h3 class="st" style="--k:9">Where it's at</h3>
-    <ol class="road st" style="--k:9">
-      <li class="done"><span class="n">01</span><span><strong>Core MRP</strong><small>Projects, assemblies, parts and work orders</small></span><em>Done</em></li>
-      <li class="done"><span class="n">02</span><span><strong>Shop floor</strong><small>Kiosk, card scan, work in progress and stock</small></span><em>Done</em></li>
-      <li class="done"><span class="n">03</span><span><strong>Outbound</strong><small>Delivery notes and powder-coat transfers</small></span><em>Done</em></li>
-      <li class="done"><span class="n">04</span><span><strong>Reporting</strong><small>Operation timing and output</small></span><em>Done</em></li>
-      <li class="now"><span class="n">05</span><span><strong>Production readiness</strong><small>Security hardening, hands-on kiosk testing, data migration</small></span><em>Now</em></li>
-    </ol>
-    <p class="note st" style="--k:10">The code is private while it's being prepared for live use.</p>
-  </div>
-</dialog>
-
-<dialog class="pd" id="pd-ag" aria-labelledby="pd-ag-t">
-  <div class="ph"><button class="x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="in-pd" style="--pg:.1">
-    <span class="tag st">In progress · phase 1</span>
-    <h2 class="st" style="--k:1" id="pd-ag-t">Project Argus</h2>
-    <p class="one st" style="--k:2">An offline, modular handheld computer, or cyberdeck, built around an NVIDIA Jetson Orin Nano. The deck is a platform: capabilities bolt on as swappable modules through one docking standard.</p>
-    <div class="meter st" style="--k:3"><span>Build progress</span><span class="bar"><i></i></span><b>10%</b></div>
-    <div class="facts st" style="--k:4">
-      <div><b>67</b><span>TOPS of AI compute</span></div>
-      <div><b>~30</b><span>FPS live object detection</span></div>
-      <div><b>~100</b><span>Wh battery pack, designed</span></div>
-      <div><b>~3 h</b><span>target runtime at full load</span></div>
-    </div>
-    <h3 class="st" style="--k:5">The idea</h3>
-    <p class="st" style="--k:5">It started as a pan-and-tilt camera tracker. I restructured it into a deck, because one machine that "does everything" never ships, but a solid core with modules always leaves you with something finished. Each module has its own definition of done.</p>
-    <h3 class="st" style="--k:6">Working now</h3>
-    <ul class="ticks st" style="--k:6">
-      <li><b>Compute core up.</b> JetPack 6.2.3 flashed straight to an NVMe SSD, CUDA 12.6, running in its max-performance power mode.</li>
-      <li><b>Live detection.</b> YOLOv8 in a custom Docker image at about 25 ms a frame, around 30 FPS from a live camera.</li>
-      <li><b>Flashing setup.</b> A dual-boot Ubuntu laptop as the flashing host, after working through the gotchas the hard way.</li>
-      <li><b>Power stage specced.</b> Every part of the battery and charging system chosen and checked against the Jetson's real power draw.</li>
-    </ul>
-    <h3 class="st" style="--k:7">Power stage design</h3>
-    <p class="st" style="--k:7">The Jetson wants 19 V, but a 4-cell lithium-ion pack sits between 12 and 16.8 V, so the pack feeds a buck-boost converter set to 19 V. The pack is 4S2P, eight genuine Molicel M35A cells, for about 100 Wh and roughly three hours at full load. Charging is over USB-C Power Delivery through a bidirectional board, so the deck can also charge a phone. It's fused on the pack side, where the current is highest, and a current sensor will log the real draw.</p>
-    <h3 class="st" style="--k:8">Modules and the docking standard</h3>
-    <p class="st" style="--k:8">Modules will dock on pogo pins with magnets so they self-align, using one fixed pinout for power, I2C, SPI and UART. Each carries a small memory chip so the deck knows what's plugged in. Nothing external touches the Jetson directly: it all goes through a cheap 3.3 V interface board, so a wiring mistake costs a £3 part, not the computer.</p>
-    <div class="chips st" style="--k:9;margin-top:18px"><span>Jetson Orin Nano</span><span>Python</span><span>YOLOv8</span><span>Docker</span><span>CUDA</span><span>Li-ion pack design</span><span>Bambu Lab A1</span></div>
-    <h3 class="st" style="--k:10">Roadmap</h3>
-    <ol class="road st" style="--k:10">
-      <li class="done"><span class="n">00</span><span><strong>Compute core</strong><small>Jetson flashed, CUDA, live YOLOv8</small></span><em>Done</em></li>
-      <li class="now"><span class="n">01</span><span><strong>Power and cooling</strong><small>Battery test rig: sustained full load, no brownout, no throttling</small></span><em>Now</em></li>
-      <li><span class="n">02</span><span><strong>Interface board</strong><small>Protective 3.3 V layer and extra buttons</small></span><em>Next</em></li>
-      <li><span class="n">03</span><span><strong>Docking standard</strong><small>Pogo and magnet connector, first plug-in module</small></span><em>Planned</em></li>
-      <li><span class="n">04</span><span><strong>Enclosure</strong><small>10.1" touchscreen, keyboard and hard case with 3D-printed internals</small></span><em>Planned</em></li>
-      <li><span class="n">05</span><span><strong>Modules</strong><small>Thermal camera, GPS, LoRa mesh radio, environment sensors, camera tracker</small></span><em>Planned</em></li>
-    </ol>
-  </div>
-</dialog>
 
 <style>
 .bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:20px}
@@ -631,11 +672,11 @@ html.calm .ico *{stroke-dashoffset:0}
     <div class="head-row"><h2 class="h2"><span class="mask"><span>Skills and qualifications.</span></span></h2><p class="lead r">Practical workshop skills, backed by formal study.</p></div>
     <div class="bento">
       <div class="card r"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></svg>Welding</span><h3>TIG and MIG on stainless, mild steel and aluminium</h3><div class="chips"><span>MMA</span><span>MIG</span><span>TIG</span><span>All standard plate positions</span></div></div>
-      <div class="card r" style="--d:.06s"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m12.99 6.74 1.93 3.44" /> <path pathLength="1" d="M19.136 12a10 10 0 0 1-14.271 0" /> <path pathLength="1" d="m21 21-2.16-3.84" /> <path pathLength="1" d="m3 21 8.02-14.26" /> <circle pathLength="1" cx="12" cy="5" r="2" /></svg>Design</span><h3>Fusion 360, confident</h3><p>Parts, assemblies and drawings.</p></div>
-      <div class="card r" style="--d:.12s"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M13.5 10.5 15 9" /> <path pathLength="1" d="M4 4v15a1 1 0 0 0 1 1h15" /> <path pathLength="1" d="M4.293 19.707 6 18" /> <path pathLength="1" d="m9 15 1.5-1.5" /></svg>Machining</span><h3>Basic CAM in Fusion 360</h3><p>Haas CNC mill.</p></div>
+      <div class="card r" style="--d:.06s"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m12.99 6.74 1.93 3.44" /> <path pathLength="1" d="M19.136 12a10 10 0 0 1-14.271 0" /> <path pathLength="1" d="m21 21-2.16-3.84" /> <path pathLength="1" d="m3 21 8.02-14.26" /> <circle pathLength="1" cx="12" cy="5" r="2" /></svg>Design</span><h3>Fusion 360, confident</h3><p>Parts, assemblies and drawings. CAD inspection and press-tool prototypes at work.</p></div>
+      <div class="card r" style="--d:.12s"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M13.5 10.5 15 9" /> <path pathLength="1" d="M4 4v15a1 1 0 0 0 1 1h15" /> <path pathLength="1" d="M4.293 19.707 6 18" /> <path pathLength="1" d="m9 15 1.5-1.5" /></svg>Machining</span><h3>CAM in Fusion 360</h3><p>Toolpaths and simulation for a Haas mini mill, at college.</p></div>
       <div class="card r"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M10 11v1" /> <path pathLength="1" d="M12 8h8" /> <path pathLength="1" d="M15 20v-3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /> <path pathLength="1" d="M4 20h16" /> <path pathLength="1" d="M4 22V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v18" /> <path pathLength="1" d="M4 8h4" /> <path pathLength="1" d="M8.635 10.093A2 2 0 0 1 8 8.631V7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-.293.707l-1 1a1 1 0 0 1-1.414 0z" /></svg>3D printing</span><h3>Functional parts and prototypes</h3><p>Bambu Lab A1, mostly PETG.</p></div>
       <div class="card r" style="--d:.06s"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M10 6h8" /> <path pathLength="1" d="M12 16h6" /> <path pathLength="1" d="M3 3v16a2 2 0 0 0 2 2h16" /> <path pathLength="1" d="M8 11h7" /></svg>Project management</span><h3>Critical path, Gantt charts, risk registers</h3></div>
-      <div class="card r" style="--d:.12s"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m18 16 4-4-4-4" /> <path pathLength="1" d="m6 8-4 4 4 4" /> <path pathLength="1" d="m14.5 4-5 16" /></svg>Software</span><h3>Python and Django</h3><p>AI-assisted development.</p></div>
+      <div class="card r" style="--d:.12s"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M12 20v2" /> <path pathLength="1" d="M12 2v2" /> <path pathLength="1" d="M17 20v2" /> <path pathLength="1" d="M17 2v2" /> <path pathLength="1" d="M2 12h2" /> <path pathLength="1" d="M2 17h2" /> <path pathLength="1" d="M2 7h2" /> <path pathLength="1" d="M20 12h2" /> <path pathLength="1" d="M20 17h2" /> <path pathLength="1" d="M20 7h2" /> <path pathLength="1" d="M7 20v2" /> <path pathLength="1" d="M7 2v2" /> <rect pathLength="1" x="4" y="4" width="16" height="16" rx="2" /> <rect pathLength="1" x="8" y="8" width="8" height="8" rx="1" /></svg>Automation and software</span><h3>PLC ladder logic, Python and Django</h3><p>Mitsubishi FX3S in GX Works2, PICAXE robotics, AI-assisted development.</p></div>
     </div>
     <h3 class="qh r">Qualifications</h3>
     <div class="quals">
@@ -748,7 +789,7 @@ let snapPts=[],snapDir=0,snapT=0;
 function buildSnaps(){
   if(!lenis||innerWidth<=860){snapPts=[];return}
   const at=el=>Math.round(el.getBoundingClientRect().top+scrollY);
-  const pts=$$('.hero,#about,#project>.scr,#work,#experience,.side,#skills,#contact').map(at);
+  const pts=$$('.hero,#about,#project>.scr,#systems,#work,#experience,#skills,#contact').map(at);
   snapPts=pts.sort((x,y)=>x-y)}
 function doSnap(){
   if(!lenis||!snapPts.length)return;
