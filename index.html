@@ -307,10 +307,10 @@ html.calm .vp img.on.wipe{animation:fadein .3s ease both}html.calm .sweep{displa
       </div>
       <div class="cad-main">
         <div class="vp" id="vp">
-          <img src="img/jig/01.jpg" alt="Jig assembly with two toggle clamps, Fusion 360" class="on" decoding="async">
-          <img src="img/jig/02.jpg" alt="Underside view of the jig base" decoding="async">
-          <img src="img/jig/03.jpg" alt="Adaptive clearing toolpath on the jig base" decoding="async">
-          <img src="img/jig/04.jpg" alt="Full CAM simulation of the jig base" decoding="async">
+          <img src="img/jig/01.jpg" alt="Rendered jig assembly with two toggle clamps, Fusion 360" class="on" decoding="async">
+          <img src="img/jig/02.jpg" alt="Rendered underside of the jig base" decoding="async">
+          <img src="img/jig/03.jpg" alt="Adaptive roughing toolpath over the roughed stock" decoding="async">
+          <img src="img/jig/04.jpg" alt="Finishing contour toolpath on the simulated jig base" decoding="async">
           <span class="sweep" aria-hidden="true"></span>
         </div>
         <div class="cad-side" aria-live="polite"><div class="txt"><span class="cad-k" id="cadk">Step 01 of 04</span><h4 id="cadt">Assembly</h4><p id="cadd">The jig base with both toggle clamps, threaded inserts and button-head screws, modelled as one assembly in Fusion 360.</p></div></div>
@@ -320,8 +320,8 @@ html.calm .vp img.on.wipe{animation:fadein .3s ease both}html.calm .sweep{displa
         <ol class="cad-steps" role="tablist" aria-label="Steps">
           <li><button role="tab" aria-selected="true" data-k="0" class="on"><span class="lb"><span class="n">01</span><span class="w">Assembly</span></span><span class="bar" aria-hidden="true"><i></i></span></button></li>
           <li><button role="tab" aria-selected="false" data-k="1"><span class="lb"><span class="n">02</span><span class="w">Underside</span></span><span class="bar" aria-hidden="true"><i></i></span></button></li>
-          <li><button role="tab" aria-selected="false" data-k="2"><span class="lb"><span class="n">03</span><span class="w">Adaptive clearing</span></span><span class="bar" aria-hidden="true"><i></i></span></button></li>
-          <li><button role="tab" aria-selected="false" data-k="3"><span class="lb"><span class="n">04</span><span class="w">Full simulation</span></span><span class="bar" aria-hidden="true"><i></i></span></button></li>
+          <li><button role="tab" aria-selected="false" data-k="2"><span class="lb"><span class="n">03</span><span class="w">Adaptive roughing</span></span><span class="bar" aria-hidden="true"><i></i></span></button></li>
+          <li><button role="tab" aria-selected="false" data-k="3"><span class="lb"><span class="n">04</span><span class="w">Finishing contour</span></span><span class="bar" aria-hidden="true"><i></i></span></button></li>
         </ol>
       </div>
     </div>
@@ -570,7 +570,7 @@ html.calm .pd .st{transform:none}
       <button class="el r" style="--d:.1s" data-set="ms" aria-haspopup="dialog" aria-label="Mild steel: view photos">
         <span class="no">26</span><span class="mass">55.845</span>
         <span class="sym">Fe</span>
-        <span class="peek" aria-hidden="true"><img src="img/ms/01-t.jpg" alt="" style="--rot:-4deg"><img src="img/ms/02-t.jpg" alt="" style="--rot:3deg;--pd:.06s"><img src="img/ms/03-t.jpg" alt="" style="--rot:-2deg;--pd:.12s"></span>
+        <span class="peek" aria-hidden="true"><img src="img/ms/05-t.jpg" alt="" style="--rot:-4deg"><img src="img/ms/09-t.jpg" alt="" style="--rot:3deg;--pd:.06s"><img src="img/ms/07-t.jpg" alt="" style="--rot:-2deg;--pd:.12s"></span>
         <span class="foot"><span><span class="nm">Mild steel</span><span class="comp">MIG and TIG: gates and grilles</span></span><span class="go"><span class="n"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span>
       </button>
     </div>
@@ -786,7 +786,7 @@ const cio=new IntersectionObserver(es=>{for(const e of es){const el=e.target,n=+
 $$('[data-count]').forEach(el=>cio.observe(el));
 
 let lenis=null;
-if(!reduce&&window.Lenis){lenis=new Lenis({lerp:.085,wheelMultiplier:1,smoothWheel:true,syncTouch:false,anchors:{offset:-24},allowNestedScroll:true,autoRaf:true,respectReducedMotion:false});window.__lenis=lenis}
+if(!reduce&&window.Lenis){lenis=new Lenis({lerp:.085,wheelMultiplier:1,smoothWheel:true,syncTouch:false,anchors:false,allowNestedScroll:true,autoRaf:true,respectReducedMotion:false});window.__lenis=lenis}
 /* direction-aware snapping: ~0.45 s after the wheel stops, if a section start or a model-to-machine step is just ahead
    (within about a third of a screen, in the direction you were scrolling), the page eases onto it.
    It never pulls you backwards, and it never interrupts a scroll that's still going. */
@@ -803,6 +803,12 @@ function doSnap(){
   if(best!==null&&bd>2)lenis.scrollTo(best,{duration:.8,easing:t=>1-Math.pow(1-t,3)})}
 addEventListener('wheel',e=>{if(!lenis||e.ctrlKey)return;if(e.deltaY)snapDir=Math.sign(e.deltaY);clearTimeout(snapT);snapT=setTimeout(doSnap,300)},{passive:true});
 const goTo=(y)=>lenis?lenis.scrollTo(y,{duration:1.2}):scrollTo({top:y,behavior:reduce?'auto':'smooth'});
+/* in-page links land exactly where the snapping would put the section, measured at click time and re-checked on arrival */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href');if(id.length<2)return;const el=document.querySelector(id);if(!el)return;
+  e.preventDefault();const tgt=()=>{const s=el.matches('.scr')?el:(el.querySelector(':scope>.scr')||el);return Math.round(s.getBoundingClientRect().top+scrollY)};
+  if(lenis)lenis.scrollTo(tgt(),{duration:1.2,onComplete:()=>{const t=tgt();if(Math.abs(t-scrollY)>2)lenis.scrollTo(t,{duration:.35})}});
+  else scrollTo({top:tgt(),behavior:reduce?'auto':'smooth'});
+  try{history.replaceState(null,'',id)}catch(_){}});
 /* scroll-linked pieces. Each frame reads every rect first, then writes, so the browser lays out once */
 const stage=$('#stage'),hcopy=$('#hcopy');/* stage (hero render) removed; code below tolerates its absence */
 const nav=$('#nav'),navl=$('#navl'),links=$$('#navl a'),pill=$('#navl .pill'),secs=links.map(a=>$(a.getAttribute('href')));
@@ -827,7 +833,7 @@ function frame(){
     hcopy.style.setProperty('--ho',(1-hp).toFixed(3));
   }
   /* statement: words light up with the scroll */
-  const sp=clamp((vh*.85-wr.top)/(wr.height+vh*.35)),n=Math.round(sp*words.length);
+  const sp=clamp((vh*.85-wr.top)/(wr.height*.5+vh*.3)),n=Math.round(sp*words.length);
   words.forEach((w,i)=>w.classList.toggle('lit',i<n));
   /* jobs stack: as the next card slides over, the one beneath shrinks back and dims */
   if(vw>760){if(!jobsH)jobsH=jobEls.map(j=>j.offsetHeight);
@@ -859,7 +865,7 @@ requestAnimationFrame(()=>requestAnimationFrame(frame));
 /* model to machine viewport: plays on a timer while it's on screen; steps and workspace tabs jump straight there */
 {
 const cad=$('#cad'),vimgs=$$('#vp img'),sweep=$('#vp .sweep'),cbtn=$$('.cad-steps button'),wsb=$$('.ws button'),wsp=$('.wsp'),txt=$('.cad-side .txt'),cpb=$('#cadplay');
-const CS=[{t:'Assembly',d:'The jig base with both toggle clamps, threaded inserts and button-head screws, modelled as one assembly in Fusion 360.'},{t:'Underside',d:'Pockets and fixing points checked from below before any CAM work starts.'},{t:'Adaptive clearing',d:'Roughing toolpath set up for the Haas mini mill, clearing the bulk of the stock fast and evenly.'},{t:'Full simulation',d:'Every operation simulated against the stock before the program goes anywhere near the machine.'}],CDUR=5200;let ck=0,cplay=true,cin=false,ctimer=0,ttimer=0;
+const CS=[{t:'Assembly',d:'The jig base with both toggle clamps, threaded inserts and button-head screws, modelled as one assembly in Fusion 360.'},{t:'Underside',d:'Fixing points checked from below before any CAM work starts.'},{t:'Adaptive roughing',d:'2D adaptive with a 12 mm slot drill, every pass shown: constant engagement around the profile, stepping down level by level, with the lead-ins in green.'},{t:'Finishing contour',d:'A contour pass at full depth brings the walls to size, checked in simulation against the stock before anything goes near the Haas.'}],CDUR=5200;let ck=0,cplay=true,cin=false,ctimer=0,ttimer=0;
 cad.style.setProperty('--dur',CDUR+'ms');
 function placeWs(){const b=wsb.find(x=>x.classList.contains('on'));wsp.style.width=b.offsetWidth+'px';wsp.style.transform='translateX('+b.offsetLeft+'px)'}
 function restartBar(){const bi=$('.bar i',cbtn[ck]);bi.style.animation='none';void bi.offsetWidth;bi.style.animation=''}
@@ -918,12 +924,19 @@ const SETS={
     ['01','Window grille installed on site'],
     ['02','Gate panel'],
     ['03','Weld on a mild steel frame corner'],
-    ['04','Steel stand frame']]},
+    ['04','Steel stand frame'],
+    ['05','Lightwell grille with a hinged hatch, fitted on site'],
+    ['06','Two-level lightwell grille, looking down the shaft'],
+    ['07','Grille frame tacked up on the bench'],
+    ['08','Chemical blackening a finished part'],
+    ['09','Stair balustrade with loop balusters, bronze finish'],
+    ['10','Loop baluster balustrade on a painted stair'],
+    ['11','Landing balustrade, bronze finish']]},
   jig:{title:'Welding jig: design and CAM',items:[
-    ['01','Jig assembly with two toggle clamps, Fusion 360'],
-    ['02','Underside view of the jig base'],
-    ['03','Adaptive clearing toolpath for the Haas mini mill'],
-    ['04','Full CAM simulation of the jig base']]}
+    ['01','Rendered jig assembly with two toggle clamps, Fusion 360'],
+    ['02','Rendered underside of the jig base'],
+    ['03','Adaptive roughing toolpath over the roughed stock'],
+    ['04','Finishing contour on the simulated jig base']]}
 };
 const dlg=$('#viewer'),grid=$('#vgrid'),one=$('#vone'),img=$('#vimg');
 let set=null,idx=0;
@@ -961,7 +974,7 @@ const EMAIL='lucatyson100@gmail.com',toast=$('#toast');let tt;
 function say_(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600)}
 async function copyMail(){try{await navigator.clipboard.writeText(EMAIL);return true}catch(e){return false}}
 $('#copym').addEventListener('click',async()=>{say_((await copyMail())?'Email address copied':EMAIL)});
-$$('[data-copy]').forEach(a=>a.addEventListener('click',async()=>{const ok=await copyMail();say_(ok?'Opening your email app · address copied too':'Opening your email app')}));
+$$('[data-copy]').forEach(a=>a.addEventListener('click',async()=>{const ok=await copyMail();say_(ok?'Opening your email app · address copied too, in case nothing opens':'Opening your email app')}));
 
 /* footer switch for anyone who wants the page still */
 const mt=$('#mt');mt.textContent=reduce?'Turn motion back on':'Reduce motion';
