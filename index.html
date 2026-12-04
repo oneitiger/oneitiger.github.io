@@ -24,7 +24,7 @@
 :root{
   --bg:#26231B;--card:#2F2B22;--card2:#383227;--rule:#454036;--slate:#55544F;
   --gold:#D99B26;--amber:#E9C46A;--text:#F1EADA;--muted:#B5AC98;--dim:#5E584C;
-  --max:1100px;--pad:clamp(20px,5vw,40px);--r:28px;--sec:clamp(110px,15vw,190px);
+  --max:1100px;--pad:clamp(20px,5vw,40px);--r:24px;--ri:12px;--gap:24px;--cpv:clamp(20px,2.4vw,28px);--cph:clamp(24px,2.8vw,32px);--edge:rgba(255,248,235,.09);--sec:clamp(110px,15vw,190px);
   --ease:cubic-bezier(.16,1,.3,1);       /* ease-out expo: entrances and scroll reveals */
   --ease-ui:cubic-bezier(.23,1,.32,1);   /* ease-out quint: hovers, presses, small UI */
   --ease-move:cubic-bezier(.65,0,.35,1); /* ease-in-out: things already on screen moving */
@@ -47,7 +47,10 @@ h1,h2,h3{font-weight:600;text-wrap:balance}
 .head-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22rem);align-items:end;gap:20px 56px;margin-bottom:clamp(40px,5vw,64px)}
 .head-row .lead{font-size:1.05rem;padding-bottom:.5em}
 @media (max-width:860px){.head-row{grid-template-columns:1fr}}
-.card{background:var(--card);border-radius:var(--r);padding:clamp(28px,4vw,48px)}
+/* cards: padding 4px shorter top/bottom than sides (optical), lit top edge, gaps between cards >= padding inside */
+.card{background:var(--card);border-radius:var(--r);padding:var(--cpv) var(--cph);box-shadow:inset 0 1px 0 var(--edge)}
+.card h3+p,.card h3+.chips{margin-top:8px}
+.el{border-radius:28px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 22px;border-radius:999px;font:600 .97rem/1 Geist,system-ui,sans-serif;border:0;cursor:pointer;white-space:nowrap;transition:background-color .16s ease,color .16s ease,box-shadow .16s ease,transform .14s var(--ease-ui)}
 .btn.gold{background:var(--gold);color:#1E1B14}
 .btn.line{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--slate)}
@@ -174,8 +177,8 @@ html.lenis,html.lenis body{height:auto}
 </section>
 
 <style>
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:clamp(48px,8vh,90px);text-align:left}
-.stat{padding:clamp(24px,2.6vw,34px)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-top:clamp(48px,8vh,90px);text-align:left}
+.stat{padding:var(--cpv) var(--cph)}
 .stat b{display:block;font-size:clamp(2.4rem,4vw,3.4rem);font-weight:600;letter-spacing:-.045em;line-height:1;color:var(--text)}
 .stat b i{font-style:normal;color:var(--amber);margin:0 .06em}
 .stat>span{display:block;margin-top:14px;color:var(--muted);font-size:.95rem;line-height:1.45}
@@ -185,27 +188,27 @@ html.lenis,html.lenis body{height:auto}
 
 <style>
 /* one continuous background: no bands between sections */
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-.duo .card h3{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.1;letter-spacing:-.025em;margin:10px 0 14px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap)}
+.duo .card h3{font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.1;letter-spacing:-.025em;margin:16px 0 8px}
 .duo .card p{color:var(--muted)}
 .k{display:block;color:var(--gold);font-weight:600;font-size:.92rem}
 .proj .targets b{display:inline-block;transition:transform .6s var(--ease) calc(var(--d,0s) + .35s)}
 .proj .targets .card:not(.in) b{transform:scale(.6)}
 html.calm .proj .duo .card.r,html.calm .proj .targets .card.r{transform:none}
-.targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:var(--gap)}
 .targets .card{text-align:center;padding:clamp(28px,4vw,44px) 20px}
 .targets b{display:block;font-size:clamp(3rem,6vw,4.8rem);font-weight:600;letter-spacing:-.05em;line-height:1;color:var(--amber);white-space:nowrap}
 .targets span{display:block;margin-top:10px;color:var(--muted)}
 .sub-h{font-size:clamp(2.2rem,4.4vw,3.4rem);letter-spacing:-.04em;line-height:1.02}
-.build{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.bt{display:flex;flex-direction:column;padding:clamp(26px,2.8vw,36px)}
-.bt-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(28px,4vh,44px)}
+.build{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.bt{display:flex;flex-direction:column;padding:var(--cpv) var(--cph)}
+.bt-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
 .bt .no{font-size:clamp(2.4rem,3.6vw,3rem);font-weight:600;letter-spacing:-.05em;line-height:1;color:var(--gold)}
 .bt h3{font-size:1.3rem;letter-spacing:-.02em;margin-bottom:8px}
 .bt p{color:var(--muted);font-size:.97rem}
 .bt .st{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:#9BD69E;background:rgba(123,196,127,.12);padding:5px 11px;border-radius:999px}
 .bt .st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.bt.nx{box-shadow:inset 0 0 0 1px rgba(233,196,106,.35)}
+.bt.nx{box-shadow:0 0 0 1px rgba(217,155,38,.4),inset 0 1px 0 rgba(255,220,150,.16),0 18px 50px -24px rgba(217,155,38,.35)}
 .bt.nx .no{color:transparent;-webkit-text-stroke:1.5px var(--amber)}
 .bt.nx .st{color:#1E1B14;background:var(--amber)}
 .bt.nx .st::before{animation:blink 1.4s ease-in-out infinite}
@@ -217,16 +220,16 @@ html.calm .proj .duo .card.r,html.calm .proj .targets .card.r{transform:none}
 /* model to machine: a Fusion-style viewport you operate. Holds still on the page; its state advances on a timer,
    or when you pick a step or a workspace. Each new view is revealed by a toolpath sweep. */
 @media (max-width:860px){.duo,.targets{grid-template-columns:1fr}}
-.cad{background:#1D1B15;border-radius:calc(var(--r) + 6px);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(241,234,218,.07),0 30px 80px -40px rgba(0,0,0,.6)}
-.cad-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 10px;border-bottom:1px solid var(--rule)}
+.cad{background:#1D1B15;border-radius:var(--r);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(241,234,218,.07),0 30px 80px -40px rgba(0,0,0,.6)}
+.cad-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px 0 12px}
 .ws{position:relative;display:inline-flex;padding:4px;border-radius:999px;background:rgba(241,234,218,.05)}
 .ws button{position:relative;z-index:1;border:0;background:none;color:var(--muted);font:600 .9rem/1 Geist,system-ui,sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer;transition:color .25s ease}
 .ws button.on{color:#1E1B14}
 .wsp{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:var(--amber);transition:transform .5s var(--ease-move),width .5s var(--ease-move)}
 .cad-file{font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:8px}
 .cad-file::before{content:"";width:7px;height:7px;border-radius:50%;background:#7BC47F}
-.cad-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
-.vp{position:relative;aspect-ratio:883/743;background:#2E3440;overflow:hidden}
+.cad-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);padding:12px 12px 0}
+.vp{position:relative;aspect-ratio:883/743;background:#2E3440;overflow:hidden;border-radius:var(--ri);box-shadow:0 0 0 1px var(--edge),inset 0 0 0 1px rgba(0,0,0,.35)}
 @media (min-width:861px){.vp{aspect-ratio:auto;height:clamp(320px,calc(100svh - 370px),620px)}#m2m{padding-top:clamp(72px,9vh,110px);padding-bottom:clamp(40px,6vh,80px)}#m2m .head-row{margin-bottom:clamp(20px,3vh,36px)}}
 .vp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .vp img.prev{opacity:1;z-index:1}
@@ -239,13 +242,13 @@ html.calm .proj .duo .card.r,html.calm .proj .targets .card.r{transform:none}
 @keyframes sweep{0%{transform:translateX(-101%);opacity:1}88%{opacity:1}100%{transform:translateX(0);opacity:0}}
 html.calm .vp img.on.wipe{animation:fadein .3s ease both}html.calm .sweep{display:none}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
-.cad-side{display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,3vw,44px);border-left:1px solid var(--rule)}
+.cad-side{display:flex;flex-direction:column;justify-content:center;padding:var(--cpv) var(--cph)}
 .cad-side .txt{transition:opacity .22s ease,transform .4s var(--ease)}
 .cad-side .txt.out{opacity:0;transform:translateY(10px)}
 .cad-k{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
 .cad-side h4{font-size:clamp(1.6rem,2.6vw,2.2rem);letter-spacing:-.03em;line-height:1.08;margin:12px 0}
 .cad-side p{color:var(--muted)}
-.cad-tl{display:flex;align-items:center;gap:12px;padding:10px;border-top:1px solid var(--rule)}
+.cad-tl{display:flex;align-items:center;gap:12px;padding:12px;margin-top:12px;border-top:1px solid var(--rule)}
 .cad-play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(241,234,218,.06);color:var(--text);display:grid;place-items:center;cursor:pointer;transition:background-color .16s ease,transform .14s var(--ease-ui)}
 .cad-play:hover{background:rgba(241,234,218,.12)}.cad-play:active{transform:scale(.94)}
 .cad-play svg{width:16px;height:16px}
@@ -263,7 +266,7 @@ html.calm .vp img.on.wipe{animation:fadein .3s ease both}html.calm .sweep{displa
 .cad-steps .on .bar i{animation:fill var(--dur,5s) linear forwards}
 .cad.paused .cad-steps .on .bar i{animation-play-state:paused}
 @keyframes fill{to{transform:scaleX(1)}}
-@media (max-width:860px){.cad-main{grid-template-columns:1fr}.cad-side{border-left:0;border-top:1px solid var(--rule)}.cad-file{display:none}.cad-steps .lb .w{display:none}.cad-steps button{align-items:center}}
+@media (max-width:860px){.cad-main{grid-template-columns:1fr}.cad-side{border-left:0}.cad-file{display:none}.cad-steps .lb .w{display:none}.cad-steps button{align-items:center}}
 </style>
 <section class="proj" id="project" style="padding:0">
   <div class="wrap scr">
@@ -328,23 +331,26 @@ html.calm .vp img.on.wipe{animation:fadein .3s ease both}html.calm .sweep{displa
 <style>
 .side .duo{align-items:stretch}
 .side .trio{grid-template-columns:repeat(3,minmax(0,1fr))}
-.side .trio .pc{min-height:380px}
+.side .trio .pc{min-height:0}
+.side .trio .pc h3{font-size:clamp(1.5rem,2.1vw,1.9rem);white-space:nowrap}
 @media (max-width:1000px){.side .trio{grid-template-columns:1fr}}
-.pc .foot+.bar,.pc .bar:only-child{display:none}
-.pc{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;min-height:340px;background:var(--card);border-radius:var(--r);padding:clamp(28px,4vw,48px);cursor:pointer;overflow:hidden;isolation:isolate;text-align:left;font:inherit;color:var(--text);transition:background-color .3s ease}
+.pc{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;min-height:300px;background:var(--card);border-radius:var(--r);padding:var(--cpv) var(--cph);box-shadow:inset 0 1px 0 var(--edge);cursor:pointer;overflow:hidden;isolation:isolate;text-align:left;font:inherit;color:var(--text);transition:background-color .3s ease}
 .pc.r{opacity:0;transform:translateY(36px);transition:opacity .8s var(--ease),transform .9s var(--ease),background-color .3s ease;transition-delay:var(--d,0s),var(--d,0s),0s}
 .pc.r.in{opacity:1;transform:none}
 .pc.r.in:active{transform:scale(.985);transition-duration:.12s;transition-delay:0s}
 .pc:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 .pc::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s ease;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(233,196,106,.09),transparent 60%)}
-.pc .tag{align-self:flex-start;font-size:.82rem;font-weight:600;color:var(--amber);background:rgba(233,196,106,.1);border-radius:999px;padding:5px 12px;margin-bottom:auto}
-.pc h3{font-size:clamp(1.7rem,2.8vw,2.3rem);letter-spacing:-.03em;margin:40px 0 12px;line-height:1.1}
+.pc .tag{align-self:flex-start;font-size:.82rem;font-weight:600;color:var(--amber);background:rgba(233,196,106,.1);border-radius:999px;padding:5px 12px;margin-bottom:0}
+.pc h3{font-size:clamp(1.7rem,2.8vw,2.3rem);letter-spacing:-.03em;margin:32px 0 8px;line-height:1.1}
+.pc p{margin-bottom:24px}
 .pc p{color:var(--muted)}
-.pc .bar{position:relative;display:block;height:4px;border-radius:4px;background:var(--rule);margin-top:24px;overflow:hidden}
+.pc .bar{position:relative;display:inline-block;width:36px;height:4px;border-radius:4px;background:var(--rule);overflow:hidden;vertical-align:middle;margin-right:10px}
 .pc .bar i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s var(--ease) .4s}
 .pc.in .bar i{transform:scaleX(var(--pg))}
-.pc .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;font-size:.9rem;color:var(--muted)}
+.pc .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--rule);font-size:.9rem;color:var(--muted)}
 .pc .foot b{font-weight:600;color:var(--text)}
+.pc .foot>span:first-child{white-space:nowrap}
+.pc .open svg{flex:none}
 .pc .open{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--text);white-space:nowrap}
 .pc .open svg{width:16px;height:16px;transition:transform .3s var(--ease-ui)}
 @media (hover:hover) and (pointer:fine){.pc:hover{background:var(--card2)}.pc:hover::before{opacity:1}.pc:hover .open svg{transform:translateX(4px)}}
@@ -402,9 +408,9 @@ html.calm .pd .st{transform:none}
   <div class="wrap">
     <div class="head-row"><h2 class="h2"><span class="mask"><span>Automation and systems.</span></span></h2><p class="lead r">Where the workshop meets technology. Open any of them for the full rundown.</p></div>
     <div class="duo trio">
-      <button class="pc r" data-p="ff" style="--pg:.7" aria-haspopup="dialog"><span class="tag">Working prototype</span><h3>Factory Flow</h3><p>A shop-floor job tracking system for a fabrication shop. Operators scan their card at a touchscreen kiosk to clock on and off jobs, with zero typing.</p><span class="bar" aria-hidden="true"><i></i></span><span class="foot"><span><b>70%</b> · production readiness</span><span class="open">Full rundown<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
-      <button class="pc r" data-p="ag" style="--pg:.1;--d:.1s" aria-haspopup="dialog"><span class="tag">In progress</span><h3>Project Argus</h3><p>An offline, modular handheld computer built around an NVIDIA Jetson Orin Nano. Live YOLOv8 object detection at around 30 FPS, with plug-in modules to come.</p><span class="bar" aria-hidden="true"><i></i></span><span class="foot"><span><b>10%</b> · phase 1, power and cooling</span><span class="open">Full rundown<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
-          <button class="pc r" data-p="pl" style="--d:.2s" aria-haspopup="dialog"><span class="tag">HNC coursework</span><h3>Conveyor control</h3><p>Programming, testing and debugging a Bytronic conveyor and sorting rig on a Mitsubishi FX3S PLC, in ladder logic.</p><span class="foot"><span><b>FX3S</b> · GX Works2</span><span class="open">Full rundown<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
+      <button class="pc r" data-p="ff" style="--pg:.7" aria-haspopup="dialog"><span class="tag">Working prototype</span><h3>Factory Flow</h3><p>A shop-floor job tracking system for a fabrication shop. Operators scan their card at a touchscreen kiosk to clock on and off jobs, with zero typing.</p><span class="foot"><span><span class="bar" aria-hidden="true"><i></i></span><b>70%</b> · prototype</span><span class="open">Rundown<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
+      <button class="pc r" data-p="ag" style="--pg:.1;--d:.1s" aria-haspopup="dialog"><span class="tag">In progress</span><h3>Project Argus</h3><p>An offline, modular handheld computer built around an NVIDIA Jetson Orin Nano. Live YOLOv8 object detection at around 30 FPS, with plug-in modules to come.</p><span class="foot"><span><span class="bar" aria-hidden="true"><i></i></span><b>10%</b> · phase 1</span><span class="open">Rundown<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
+          <button class="pc r" data-p="pl" style="--d:.2s" aria-haspopup="dialog"><span class="tag">HNC coursework</span><h3>Conveyor control</h3><p>Programming, testing and debugging a Bytronic conveyor and sorting rig on a Mitsubishi FX3S PLC, in ladder logic.</p><span class="foot"><span><b>Unit 4015</b> · Jan 2027</span><span class="open">Rundown<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
     </div>
   </div>
 </section>
@@ -590,8 +596,7 @@ html.calm .pd .st{transform:none}
 .jobs{position:relative;display:flow-root}
 .jobs{--n:4;--base:clamp(60px,12vh,140px)}
 .job{position:sticky;top:calc(100px + var(--i)*88px);margin-bottom:calc(var(--base) + (var(--n) - 1 - var(--i))*88px)}
-@media (min-width:761px){.jobs .jc{height:var(--jh,auto)}}
-.jc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px clamp(28px,5vw,64px);padding-top:24px;min-height:clamp(240px,30vh,300px);box-shadow:inset 0 1px 0 rgba(241,234,218,.06),0 -10px 30px -12px rgba(0,0,0,.55);overflow:hidden}
+.jc{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px clamp(28px,5vw,64px);padding-top:24px;padding-bottom:32px;box-shadow:inset 0 1px 0 rgba(241,234,218,.06),0 -10px 30px -12px rgba(0,0,0,.55);overflow:hidden}
 .jc::after{content:"";position:absolute;inset:0;background:#15130E;opacity:var(--jd,0);pointer-events:none;border-radius:inherit}
 .job time{display:flex;align-items:center;gap:9px;color:var(--gold);font-weight:600;font-size:.95rem;margin-bottom:6px}
 .job .live{position:relative;width:8px;height:8px;border-radius:50%;background:#7BC47F}
@@ -602,7 +607,7 @@ html.calm .pd .st{transform:none}
 .jc>div>h3{transition-delay:.08s}.jc>div>.at{transition-delay:.14s}
 .jc.in>div>*{opacity:1;transform:none}
 html.calm .jc>div>*{transform:none}
-.job ul{list-style:none;opacity:calc(1 - var(--jd,0)*1.7)}
+.job ul{list-style:none;opacity:calc(1 - var(--jd,0)*2.4)}
 .job li{position:relative;padding-left:20px;color:var(--muted);opacity:0;transform:translateX(-14px);transition:opacity .6s var(--ease),transform .7s var(--ease);transition-delay:calc(.25s + var(--k)*.07s)}
 .job li::before{content:"";position:absolute;left:0;top:.72em;width:9px;height:2px;border-radius:2px;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease);transition-delay:calc(.35s + var(--k)*.07s)}
 .jc.in li{opacity:1;transform:none}
@@ -634,10 +639,10 @@ html.calm .job li{transform:none}
 
 
 <style>
-.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:20px}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:var(--gap)}
 .bento .card{display:flex;flex-direction:column}
 .qh{font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:clamp(36px,5vh,56px) 0 16px}
-.quals{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.quals{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
 .qual h3{font-size:1.3rem;letter-spacing:-.02em;line-height:1.2;margin-top:14px}
 .qual p{color:var(--muted);margin-top:8px;font-size:.97rem}
 .qual .k{display:flex;flex-direction:row;align-items:center;gap:12px}
@@ -675,7 +680,7 @@ html.calm .ico *{stroke-dashoffset:0}
       <div class="card r" style="--d:.06s"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="m12.99 6.74 1.93 3.44" /> <path pathLength="1" d="M19.136 12a10 10 0 0 1-14.271 0" /> <path pathLength="1" d="m21 21-2.16-3.84" /> <path pathLength="1" d="m3 21 8.02-14.26" /> <circle pathLength="1" cx="12" cy="5" r="2" /></svg>Design</span><h3>Fusion 360, confident</h3><p>Parts, assemblies and drawings. CAD inspection and press-tool prototypes at work.</p></div>
       <div class="card r" style="--d:.12s"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M13.5 10.5 15 9" /> <path pathLength="1" d="M4 4v15a1 1 0 0 0 1 1h15" /> <path pathLength="1" d="M4.293 19.707 6 18" /> <path pathLength="1" d="m9 15 1.5-1.5" /></svg>Machining</span><h3>CAM in Fusion 360</h3><p>Toolpaths and simulation for a Haas mini mill, at college.</p></div>
       <div class="card r"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M10 11v1" /> <path pathLength="1" d="M12 8h8" /> <path pathLength="1" d="M15 20v-3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /> <path pathLength="1" d="M4 20h16" /> <path pathLength="1" d="M4 22V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v18" /> <path pathLength="1" d="M4 8h4" /> <path pathLength="1" d="M8.635 10.093A2 2 0 0 1 8 8.631V7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-.293.707l-1 1a1 1 0 0 1-1.414 0z" /></svg>3D printing</span><h3>Functional parts and prototypes</h3><p>Bambu Lab A1, mostly PETG.</p></div>
-      <div class="card r" style="--d:.06s"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M10 6h8" /> <path pathLength="1" d="M12 16h6" /> <path pathLength="1" d="M3 3v16a2 2 0 0 0 2 2h16" /> <path pathLength="1" d="M8 11h7" /></svg>Project management</span><h3>Critical path, Gantt charts, risk registers</h3></div>
+      <div class="card r" style="--d:.06s"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M10 6h8" /> <path pathLength="1" d="M12 16h6" /> <path pathLength="1" d="M3 3v16a2 2 0 0 0 2 2h16" /> <path pathLength="1" d="M8 11h7" /></svg>Project management</span><h3>Critical path, Gantt charts, risk registers</h3><p>Planned the jig project at about 100 hours, with a risk register and a signed project agreement.</p></div>
       <div class="card r" style="--d:.12s"><span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M12 20v2" /> <path pathLength="1" d="M12 2v2" /> <path pathLength="1" d="M17 20v2" /> <path pathLength="1" d="M17 2v2" /> <path pathLength="1" d="M2 12h2" /> <path pathLength="1" d="M2 17h2" /> <path pathLength="1" d="M2 7h2" /> <path pathLength="1" d="M20 12h2" /> <path pathLength="1" d="M20 17h2" /> <path pathLength="1" d="M20 7h2" /> <path pathLength="1" d="M7 20v2" /> <path pathLength="1" d="M7 2v2" /> <rect pathLength="1" x="4" y="4" width="16" height="16" rx="2" /> <rect pathLength="1" x="8" y="8" width="8" height="8" rx="1" /></svg>Automation and software</span><h3>PLC ladder logic, Python and Django</h3><p>Mitsubishi FX3S in GX Works2, PICAXE robotics, AI-assisted development.</p></div>
     </div>
     <h3 class="qh r">Qualifications</h3>
@@ -804,8 +809,9 @@ const nav=$('#nav'),navl=$('#navl'),links=$$('#navl a'),pill=$('#navl .pill'),se
 let lastY=scrollY,navC=-2,jobsH=null,navAcc=0;
 const jobEls=$$('#jobs .job'),jobCards=jobEls.map(j=>$('.jc',j));
 /* all cards share the tallest card's height, so they peel off the top as one block at the end */
-function measureJobs(){const J=$('#jobs');J.style.removeProperty('--jh');if(innerWidth<=760)return;
-  const h=Math.max(...jobCards.map(c=>c.scrollHeight));J.style.setProperty('--jh',h+'px')}
+function measureJobs(){jobEls.forEach(j=>j.style.removeProperty('margin-bottom'));if(innerWidth<=760)return;
+  const hs=jobEls.map(j=>j.offsetHeight),H=Math.max(...hs),base=Math.min(140,Math.max(60,innerHeight*.12)),n=jobEls.length;
+  jobEls.forEach((j,i)=>j.style.marginBottom=(base+(n-1-i)*88+(H-hs[i]))+'px')}
 measureJobs();
 
 function frame(){
@@ -827,7 +833,7 @@ function frame(){
   if(vw>760){if(!jobsH)jobsH=jobEls.map(j=>j.offsetHeight);
     const jt=jobEls.map(j=>j.getBoundingClientRect().top);
     for(let i=0;i<jobEls.length-1;i++){const pin=100+i*88,c=clamp(1-(jt[i+1]-(pin+88))/Math.max(jobsH[i]-88,1));
-      jobEls[i].style.setProperty('--jd',(c*.6).toFixed(3))}}
+      jobEls[i].style.setProperty('--jd',(c*.42).toFixed(3))}}
   /* a big jump upwards (nav click, Home key) can skip past elements without the observer seeing them leave: sweep once */
   if(lastY-y>vh*.5){const ins=$$('.r.in,.mask.in'),ts=ins.map(el=>el.getBoundingClientRect().top);ins.forEach((el,i)=>{if(ts[i]>vh)el.classList.remove('in')})}
   /* nav: hides going down, returns going up; pill follows the section */
